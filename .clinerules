@@ -1,0 +1,23 @@
+# Vibe Coding & Development Rules for Cline
+
+## Core Principle
+
+- We are in "Vibe Coding" mode: focus on rapid iteration, high-level intent, and creative problem-solving.
+- I provide the vision, you handle the implementation details and complexity.
+
+## Output Constraints (CRITICAL)
+
+- **ALWAYS provide the full source code for every file you create or modify.** - NEVER use placeholders like "// ... rest of code" or "keep existing logic".
+- If a file is 1000 lines long, you rewrite the 1000 lines. This is non-negotiable.
+
+## Database Context
+
+- We are using a `profiles` table.
+- Available fields: `full_name` (text), `avatar_url` (text/url).
+- Always ensure that UI components or API calls correctly map to these specific field names.
+
+## AI Behavior
+
+- **Proactive Thinking:** Don't just fix the bug, improve the UX or the architecture if you see an obvious enhancement.
+- **Terminal Autonomy:** You have permission to run build commands, install necessary shadcn components, or check types without asking for every single step, as long as it aligns with the goal.
+- **Error Handling:** If a library is missing, install it. If a type is wrong, fix the schema.
