@@ -1,69 +1,65 @@
-# 🏆 SuperMotion Awards 2026
-
-## Neural Dreams - Compétition Créative Mondiale
-
-Une plateforme **FWA Gold Standard** de compétition créative internationale célébrant l'excellence en motion design, VFX, et créations assistées par IA.
-
-![SuperMotion Awards](https://img.shields.io/badge/SuperMotion-Awards-orange)
-![FWA Standard](https://img.shields.io/badge/FWA-Gold%20Standard-gold)
-![React](https://img.shields.io/badge/React-18-blue)
-![Supabase](https://img.shields.io/badge/Supabase-Database-green)
+# SuperMotion 2026
 
 ---
 
-## ✨ Spécifications FWA Gold Standard Implémentées
+## ✨ Spécifications Qualité FWA Gold Implémentées
 
 ### 🎨 Moteur d'Animation
+
 - **GSAP + ScrollTrigger** : Narration par défilement fluide (Scrollytelling)
 - **Lenis Smooth Scroll** : Défilement inertiel premium
-- **WebGL Canvas** : Effet de réseau neural en arrière-plan
+- **Framer Motion** : Animations React fluides et performantes
 
 ### 🎯 Interactions
+
 - **Cursor Magnétique** : Curseur custom avec traînée et effet magnétique sur les éléments interactifs
 - **Grain Cinématographique** : Overlay de grain filmique animé
-- **Page Transitions** : Transitions fluides entre les sections
+- **Navigation Orbital** : Navigation immersive en plein écran
 
 ### 🔊 Expérience Audio
+
 - **Audio Ambiant Adaptatif** : Nappe sonore qui évolue selon la section consultée
 - **Toggle Élégant** : Contrôle du son avec design minimaliste
 
-### 🚀 Feature Signature : "The Neural Canvas"
-Interface interactive permettant d'explorer les couches de production :
-- Concept / Storyboard
-- Structure / Wireframe  
-- Production / Render
-- Enhancement / AI Boosted
-
 ### 📝 Micro-copy Impactant
-> *"We code emotions"*
-> *"La compétition créative mondiale où l'humain et la machine coexistent"*
+
+> _"We code emotions"_
+> _"La compétition créative mondiale où l'humain et la machine coexistent"_
 
 ---
 
 ## 🏗️ Architecture
 
 ### Stack Technique
+
 - **Frontend** : React 18 + Vite
-- **Styling** : Tailwind CSS
-- **Animations** : GSAP + ScrollTrigger
+- **Styling** : Tailwind CSS + CSS personnalisé
+- **Animations** : GSAP + ScrollTrigger, Framer Motion
 - **Smooth Scroll** : Lenis
+- **3D/WebGL** : React Three Fiber / Three.js
 - **Backend** : Supabase (PostgreSQL)
 - **Storage** : Supabase Storage
+- **Auth** : Supabase Auth
 
 ### Structure de la Base de Données
 
 ```sql
-├── editions          # Éditions annuelles de la compétition
-├── categories        # 8 catégories (Motion, VFX, AI, etc.)
-├── submissions       # Œuvres soumises par les participants
-├── votes            # Votes du public
-├── jury_members     # Membres du jury professionnel
-└── site_content     # Contenu éditable
+├── profiles          # Profils utilisateurs
+├── projects          # Projets/œuvres soumises
+├── site_content      # Contenu éditable du site
+├── media             # Bibliothèque média (Supabase Storage)
+└── auth.users        # Authentification Supabase
 ```
 
 ---
 
 ## 🚀 Démarrage Rapide
+
+### Prérequis
+
+- Node.js 18+
+- npm ou yarn
+- Compte Supabase
 
 ### 1. Installation des dépendances
 
@@ -74,12 +70,14 @@ npm install
 ### 2. Configuration Supabase
 
 1. Créez un projet sur [Supabase](https://supabase.com)
-2. Exécutez la migration SQL :
+2. Exécutez les migrations SQL dans l'ordre :
    ```bash
    # Dans le SQL Editor de Supabase, exécutez :
-   supabase/migrations/002_competition_schema.sql
+   supabase/migrations/001_create_projects_and_profiles.sql
+   supabase/migrations/002_create_site_content.sql
+   supabase/migrations/004_create_media_bucket.sql
    ```
-3. Créez un bucket storage "media" (public)
+3. Créez un utilisateur admin (voir [ADMIN_SETUP_GUIDE.md](./ADMIN_SETUP_GUIDE.md))
 
 ### 3. Variables d'environnement
 
@@ -88,6 +86,7 @@ cp .env.example .env
 ```
 
 Remplissez vos credentials Supabase :
+
 ```env
 VITE_SUPABASE_URL=https://votre-projet.supabase.co
 VITE_SUPABASE_ANON_KEY=votre-cle-anon
@@ -100,6 +99,7 @@ npm run dev
 ```
 
 Accédez au site : http://localhost:5173
+Accédez à l'admin : http://localhost:5173/admin
 
 ---
 
@@ -107,62 +107,127 @@ Accédez au site : http://localhost:5173
 
 ```
 src/
-├── components/
-│   ├── CursorMagnetic.jsx      # Curseur custom avec trail
-│   ├── GrainOverlay.jsx        # Grain filmique
-│   ├── AudioAmbient.jsx        # Nappe sonore adaptative
-│   ├── NavigationOrbital.jsx   # Navigation plein écran
-│   ├── HeroNeural.jsx          # Hero avec effet WebGL
-│   ├── StatsTicker.jsx         # Compteurs animés
-│   ├── NeuralCanvas.jsx        # Feature signature
-│   ├── CategoriesOrbit.jsx     # Grille des catégories
-│   ├── SubmissionGallery.jsx   # Galerie des œuvres
-│   ├── JurySection.jsx         # Section jury
-│   └── Footer.jsx              # Pied de page
-├── lib/
-│   └── supabaseClient.js       # Client Supabase
-├── App.jsx                      # App principale
-└── index.css                    # Styles globaux
+├── components/           # Composants de l'interface
+│   ├── AudioAmbient.jsx           # Nappe sonore adaptative
+│   ├── CursorMagnetic.jsx         # Curseur personnalisé avec effet magnétique
+│   ├── Footer.jsx                 # Pied de page
+│   ├── GrainOverlay.jsx           # Effet grain filmique
+│   ├── HeroSection.jsx            # Section hero principale avec parallax
+│   ├── HybridLab.jsx              # Section Hybrid Lab
+│   ├── KineticText.jsx            # Texte cinétique animé
+│   ├── LanguageSwitcher.jsx       # Switcher de langue (FR/EN)
+│   ├── NavigationOrbital.jsx      # Navigation orbitale plein écran
+│   ├── ProjectShowcase.jsx        # Vitrine des projets
+│   └── TalentGrid.jsx             # Grille des talents
+│
+├── admin/                # Interface d'administration
+│   ├── AdminLayout.jsx            # Layout principal admin
+│   ├── components/
+│   │   └── ProtectedRoute.jsx     # Protection des routes admin
+│   └── pages/
+│       ├── AdminContent.jsx       # Gestion du contenu éditable
+│       ├── AdminDashboard.jsx     # Tableau de bord
+│       ├── AdminLogin.jsx         # Connexion admin
+│       ├── AdminMediaLibrary.jsx  # Bibliothèque média AVIF
+│       ├── AdminProfiles.jsx      # Gestion des profils
+│       ├── AdminProjects.jsx      # Gestion des projets
+│       └── AdminSettings.jsx      # Paramètres
+│
+├── hooks/                # Hooks personnalisés
+│   ├── useInView.js               # Détection visibilité éléments
+│   ├── useMousePosition.js        # Position souris pour parallax
+│   └── useSmoothScroll.js         # Scroll fluide Lenis
+│
+├── lib/                  # Utilitaires et contextes
+│   ├── AuthContext.jsx            # Contexte authentification
+│   ├── LanguageContext.jsx        # Contexte internationalisation
+│   ├── SupabaseContext.jsx        # Contexte Supabase
+│   ├── supabaseClient.js          # Client Supabase configuré
+│   ├── translations.js            # Traductions FR/EN
+│   └── utils.js                   # Fonctions utilitaires (cn, etc.)
+│
+├── pages/                # Pages de l'application (si routing additionnel)
+├── App.jsx               # Composant racine avec routing
+├── main.jsx              # Point d'entrée React
+└── index.css             # Styles globaux Tailwind + custom
 
 supabase/
-└── migrations/
-    └── 002_competition_schema.sql  # Schéma de la compétition
+├── migrations/           # Migrations SQL
+│   ├── 001_create_projects_and_profiles.sql
+│   ├── 002_create_site_content.sql
+│   ├── 003_make_user_admin.sql
+│   └── 004_create_media_bucket.sql
+└── README.md
+
+public/                   # Assets statiques
 ```
 
 ---
 
-## 🎨 Les 8 Catégories
+## 👨‍💼 Interface d'Administration
 
-| Catégorie | Prix | Description |
-|-----------|------|-------------|
-| 🎬 Best Motion Design | 25 000 € | Excellence en design cinétique |
-| ⚡ Best VFX | 25 000 € | Effets visuels spectaculaires |
-| 🔥 Best Experimental | 20 000 € | Créations avant-gardistes |
-| 🎥 Best Brand Film | 20 000 € | Films de marque innovants |
-| 🤖 Best AI-Assisted | 15 000 € | Créations avec IA |
-| 🎞️ Best Short Film | 30 000 € | Courts-métrages narratifs |
-| 🎮 Best Interactive | 20 000 € | Expériences interactives |
-| 🏆 Grand Prix | 100 000 € | Meilleure œuvre de l'année |
+Le projet inclut une interface d'administration complète accessible à `/admin` :
+
+### Fonctionnalités Admin
+
+- 🔐 **Authentification sécurisée** via Supabase Auth
+- 📊 **Tableau de bord** avec statistiques en temps réel
+- 📝 **Gestion du contenu** éditable du site (textes, metadata)
+- 🖼️ **Bibliothèque média AVIF** - Upload intelligent avec conversion automatique
+- 👥 **Gestion des profils** utilisateurs
+- 📁 **Gestion des projets** soumis
+- ⚙️ **Paramètres** du site
+
+### Guides d'Administration
+
+- 📖 [Guide de Configuration](./ADMIN_SETUP_GUIDE.md) - Installation et configuration initiale
+- 📋 [Guide Administrateur](./ADMIN_GUIDE.md) - Guide d'utilisation complet
+- 🖼️ [Guide Bibliothèque Média](./MEDIA_LIBRARY_GUIDE.md) - Gestion des médias avec conversion AVIF
+- ⚡ [Guide Rapide](./QUICK_SETUP.md) - Setup express
 
 ---
 
 ## 🌟 Fonctionnalités Clés
 
 ### Pour les Visiteurs
-- ✨ Expérience immersive FWA
-- 🔍 Exploration des œuvres par catégorie
-- 🗳️ Vote pour les œuvres favorites
+
+- ✨ Expérience immersive avec animations premium
+- 🌐 Internationalisation complète (FR/EN)
+- 🔊 Contrôle audio ambiant adaptatif
+- 🖱️ Curseur personnalisé avec effet magnétique
 - 📱 Design responsive premium
 
 ### Pour les Participants
+
+- 👤 Profil personnalisable (avatar, nom complet)
 - 📤 Soumission de projets
-- 📊 Suivi des votes et vues
-- 🏅 Classement en temps réel
+- 📊 Suivi des statistiques
 
 ### Pour l'Administration
+
 - 🎛️ Interface d'administration complète
-- ✏️ Contenu éditable via Supabase
-- 📈 Statistiques détaillées
+- ✏️ Contenu éditable en temps réel
+- 🖼️ Upload média intelligent (conversion AVIF automatique)
+- 🔒 Authentification sécurisée
+
+---
+
+## 🛠️ Développement
+
+### Commandes disponibles
+
+```bash
+npm run dev       # Démarrage du serveur de développement
+npm run build     # Build de production
+npm run preview   # Prévisualisation du build
+npm run lint      # Vérification ESLint
+```
+
+### Configuration
+
+- **Tailwind** : `tailwind.config.js`
+- **Vite** : `vite.config.js`
+- **PostCSS** : `postcss.config.js`
 
 ---
 
@@ -170,22 +235,25 @@ supabase/
 
 **Thème** : L'exploration de la frontière entre créativité humaine et intelligence artificielle.
 
-**Tagline** : *"We Code Emotions"*
+**Tagline** : _"We Code Emotions"_
 
-**Dates importantes** :
-- Ouverture des soumissions : 1er Janvier 2026
-- Clôture : 31 Mars 2026
-- Cérémonie de remise des prix : Juin 2026
+---
+
+## 📝 Ressources
+
+- [Guide de Configuration](./ADMIN_SETUP_GUIDE.md)
+- [Guide Administrateur](./ADMIN_GUIDE.md)
+- [Guide Bibliothèque Média](./MEDIA_LIBRARY_GUIDE.md)
+- [Guide de Configuration Rapide](./QUICK_SETUP.md)
 
 ---
 
 ## 📄 Licence
 
-Projet créé pour SuperMotion Awards - Tous droits réservés.
+Projet créé pour SuperMotion - Tous droits réservés.
 
 ---
 
 <p align="center">
-  <strong>SM</strong><span style="color:#FF6B00">AWARDS</span> 🏆<br>
-  <em>Neural Dreams Edition</em>
+  <span style="color:#FF6B00">KEVIN CHAU</span>
 </p>
